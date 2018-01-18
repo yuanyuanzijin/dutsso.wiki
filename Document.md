@@ -21,6 +21,10 @@ User对象初始化方法，在创建对象时自动调用，可传入用户名�
 | username | str | 否 | 无 | 用户的学号 |
 | password | str | 否 | 无 | 用户的校园门户密码 |
 
+#### 返回值
+
+无
+
 #### 示例
 
     u = dutsso.User(username="12345678", password="000000")
@@ -32,10 +36,6 @@ User对象初始化方法，在创建对象时自动调用，可传入用户名�
     u.username = "12345678"
 
     u.password = "000000"
-
-#### 返回值
-
-无
 
 
 ### User.login()
@@ -52,22 +52,34 @@ User对象初始化方法，在创建对象时自动调用，可传入用户名�
 | auto_save | Bool | 否 | True | 是否在登录成功后保存cookies信息到文件中，以方便下次登录 |
 | show_info | Bool | 否 | True | 是否显示dutsso类内的print输出 |
 
-#### 示例
-
-    back = u.login(try_cookies=True, auto_save=True, show_info=True)
-
 #### 返回值
 
 True代表登录成功，False代表登录失败。
 
+#### 示例
+
+    back = u.login(try_cookies=True, auto_save=True, show_info=True)
+
 
 ### User.isactive()
 
-检测登录状态的方法，返回True或False。在获取信息前进行登录状态的判断可以避免因cookies过期导致程序出错。
+#### 概述
 
-示例：
+检测登录状态的方法。在获取信息前进行登录状态的判断可以避免因cookies过期导致程序出错。
 
-    status = u.isactive()
+#### 参数
+
+无
+
+#### 返回值
+
+True代表处于SSO系统的登录状态，False代表登录状态失效。
+
+#### 示例
+
+    if u.isactive():
+        # Your code
+
 
 ### User.get_card(self)
 
