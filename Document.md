@@ -1,6 +1,16 @@
 
 ## 使用文档
 
+### User类成员变量
+
+| 成员变量 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| username | str | 用户的学号 |
+| password | str | 用户的校园门户密码 |
+| name | str | 用户的姓名（在登录后自动获取） |
+| type | str | 用户的类型（在登录后自动获取） |
+| s | object | requests库的Session()对象，可在保留cookies的基础上自定义自己的方法 |
+
 ### User.\_\_init\_\_()
 
 #### 概述
@@ -71,20 +81,52 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 #### 示例
 
     if u.isactive():
-        # Your code
+        # ...
 
 
-### User.get_card(self)
+### User.get_all_info()
 
 #### 概述
 
-获取校园卡信息的方法。返回Json格式的校园卡信息。
+获取个人更多信息的方法。
 
 #### 参数
 
 无
 
 #### 返回值
+
+返回格式：JSON
+
+| 参数名称 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| name | str | 姓名 |
+| type | str | 账号类别 |
+| depart | str | 学部（院） |
+| sex | str | 性别 |
+| home | str | 籍贯 |
+| mobile | str | 手机号 |
+| email | str | 邮箱 |
+
+#### 示例
+
+    info = get_all_info()
+    name = info['name']
+    # ...
+
+### User.get_card()
+
+#### 概述
+
+获取校园卡信息的方法。
+
+#### 参数
+
+无
+
+#### 返回值
+
+返回格式：JSON
 
 | 参数名称 | 类型 | 说明 |
 | ------ | ------ | ------ |
@@ -94,28 +136,59 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 #### 示例
 
     card = u.get_card()
+    money = card['money']
+    # ...
 
-### User.get_network(self)
 
-获取校园网使用信息的方法。
+### User.get_network()
 
-返回Json格式的校园网使用信息，包括余额和本月流量。
+#### 概述
 
-示例：
+获取校园网使用信息的方法。返回Json格式的校园网使用信息，包括余额和本月流量。
+
+#### 参数
+
+无
+
+#### 返回值
+
+返回类型：JSON
+
+| 参数名称 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| fee | str | 校园网余额 |
+| used | str | 本月已用流量（MB） |
+
+#### 示例
 
     network = u.network()
+    fee = network['fee']
 
-### User.get_email(self)
+### User.get_email()
 
-获取校园邮箱信息的方法。
+#### 概述
 
-返回Json格式的校园邮箱信息，包括主账号地址和未读邮件数。
+获取校园邮箱信息的方法。返回Json格式的校园邮箱信息，包括主账号地址和未读邮件数。
 
-示例：
+#### 参数
 
-    email = u.email()
+无
 
-### User.get_score(self)
+#### 返回值
+
+返回格式：JSON
+
+| 参数名称 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| email | str | 校园邮箱主账号 |
+| unread | str | 未读邮箱数 |
+
+#### 示例
+
+    info = u.email()
+    unread = info['unread']
+
+### User.get_score()
 
 获取研究生成绩的方法。
 
@@ -126,7 +199,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
     scores = u.get_score()
 
 
-### User.get_library(self)
+### User.get_library()
 
 获取图书馆借书信息的方法。
 
@@ -136,39 +209,39 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
     lib_list = u.get_library()
 
-### User.get_course(self)
+### User.get_course()
 
 获取研究生本学期所有课程的方法，返回字典数组。
 
-### User.get_course_not_choosed(self, other_classes=False)
+### User.get_course_not_choosed(other_classes=False)
 
 获取研究生本学期所有未选课程的方法，返回字典数组。other_classes表示是否显示已选课程的其他班次，默认为False。例如，用户已选择周五的中特，当other_classes为True时，则返回结果包括中特的其他班次；当该变量为False或不填时，则不显示中特的其他班级。
 
-### User.get_course_choosed(self)
+### User.get_course_choosed()
 
 获取研究生本学期已选课程的方法，返回字典数组。
 
-### User.choose_course(self, course_tr, method="choose")
+### User.choose_course(course_tr, method="choose")
 
 研究生选课（退课）方法，返回True或False。method代表操作模式，choose代表选课，cancel代表退课，默认为choose。course_tr即为get_course, get_course_choosed, get_course_not_choosed返回结果（字典数组）中的某一个元素（代表一门课）。
 
-### User.logout(self, clear_save=False, path="./")
+### User.logout(clear_save=False, path="./")
 
 退出登录的方法，可清除当前cookies。clear_save参数为是否清除保存cookies的文件，默认为False。
 
-### User.cookies_get(self)
+### User.cookies_get()
 
 手动获取当前cookies的方法。
 
-### User.cookies_save(self, cookies_dict=None, path="./")
+### User.cookies_save(cookies_dict=None, path="./")
 
 手动保存当前cookies字典到文件中的方法。
 
-### User.cookies_set(self, cookies_dict)
+### User.cookies_set(cookies_dict)
 
 手动从字典中设置新cookies的方法。
 
-### User.cookies_restore(self, path='./')
+### User.cookies_restore(path='./')
 
 手动从文件中恢复cookies值给当前用户的方法。
 ***
