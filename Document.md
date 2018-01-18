@@ -9,6 +9,8 @@
 | type | str | 用户的类型（在登录后自动获取） |
 | s | object | requests库的Session()对象，可在保留cookies的基础上自定义自己的方法 |
 
+***
+
 ## 状态类方法
 
 ### User.\_\_init\_\_()
@@ -104,6 +106,7 @@ True代表注销成功。
 
     u.logout()
 
+***
 
 ## 获取信息类方法
 
@@ -211,7 +214,6 @@ True代表注销成功。
     info = u.email()
     unread = info['unread']
 
-***
 以下待更新
 
 ### User.get_score()
@@ -251,6 +253,7 @@ True代表注销成功。
 
 研究生选课（退课）方法，返回True或False。method代表操作模式，choose代表选课，cancel代表退课，默认为choose。course_tr即为get_course, get_course_choosed, get_course_not_choosed返回结果（字典数组）中的某一个元素（代表一门课）。
 
+***
 
 ## Cookies类方法
 
