@@ -1,7 +1,5 @@
 
-## 使用文档
-
-### User类成员变量
+## 成员变量
 
 | 成员变量 | 类型 | 说明 |
 | ------ | ------ | ------ |
@@ -10,6 +8,8 @@
 | name | str | 用户的姓名（在登录后自动获取） |
 | type | str | 用户的类型（在登录后自动获取） |
 | s | object | requests库的Session()对象，可在保留cookies的基础上自定义自己的方法 |
+
+## 状态类方法
 
 ### User.\_\_init\_\_()
 
@@ -83,6 +83,29 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
     if u.isactive():
         # ...
 
+### User.logout(clear_save=False, path="./")
+
+#### 概述
+
+退出登录的方法，可清除当前cookies。
+
+#### 参数
+
+| 参数名称 | 类型 | 是否必填 | 默认值 | 说明 |
+| ------ | ------ | ------ | ------ | ------ |
+| clear_save | Bool | 否 | False | 是否清除保存cookies的文件 |
+| path | str | 否 | ./ | cookies文件的路径 |
+
+#### 返回值
+
+True代表注销成功。
+
+#### 示例
+
+    u.logout()
+
+
+## 获取信息类方法
 
 ### User.get_all_info()
 
@@ -228,9 +251,8 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 研究生选课（退课）方法，返回True或False。method代表操作模式，choose代表选课，cancel代表退课，默认为choose。course_tr即为get_course, get_course_choosed, get_course_not_choosed返回结果（字典数组）中的某一个元素（代表一门课）。
 
-### User.logout(clear_save=False, path="./")
 
-退出登录的方法，可清除当前cookies。clear_save参数为是否清除保存cookies的文件，默认为False。
+## Cookies类方法
 
 ### User.cookies_get()
 
