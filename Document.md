@@ -188,6 +188,9 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
     info = u.email()
     unread = info['unread']
 
+***
+以下待更新
+
 ### User.get_score()
 
 获取研究生成绩的方法。
