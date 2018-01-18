@@ -85,7 +85,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
     if u.isactive():
         # ...
 
-### User.logout(clear_save=False, path="./")
+### User.logout()
 
 #### 概述
 
@@ -100,7 +100,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 #### 返回值
 
-True代表注销成功。
+无
 
 #### 示例
 
