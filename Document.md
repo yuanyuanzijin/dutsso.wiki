@@ -218,15 +218,15 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 ### User.get_score_yjs()
 
-### 概述
+#### 概述
 
 获取研究生成绩的方法。
 
-### 参数
+#### 参数
 
 无
 
-### 返回值
+#### 返回值
 
 返回格式：字典数组
 
@@ -237,7 +237,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 | c_score | str | 学分 |
 | compulsory | bool | 是否为必修课 |
 
-### 示例
+#### 示例
 
     scores = u.get_score_yjs()
     for i in scores:
@@ -245,13 +245,31 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 ### User.get_library()
 
+#### 概述
+
 获取图书馆借书信息的方法。
 
-返回Json格式的借书信息。
+#### 参数
 
-示例：
+无
+
+#### 返回值
+
+返回类型：字典
+
+| 参数名称 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| times | str | 借书总次数 |
+| break | str | 违约次数 |
+| money | str | 欠费金额 |
+| email | str | 图书馆绑定邮箱 |
+| phone | str | 图书馆绑定手机号 |
+
+#### 示例
 
     lib_list = u.get_library()
+    times = lib_dict['times']
+    # ...
 
 ### User.get_course()
 
