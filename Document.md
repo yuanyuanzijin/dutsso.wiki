@@ -122,7 +122,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 #### 返回值
 
-返回格式：JSON
+返回格式：字典
 
 | 参数名称 | 类型 | 说明 |
 | ------ | ------ | ------ |
@@ -152,7 +152,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 #### 返回值
 
-返回格式：JSON
+返回格式：字典
 
 | 参数名称 | 类型 | 说明 |
 | ------ | ------ | ------ |
@@ -178,7 +178,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 #### 返回值
 
-返回类型：JSON
+返回类型：字典
 
 | 参数名称 | 类型 | 说明 |
 | ------ | ------ | ------ |
@@ -189,6 +189,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
     network = u.network()
     fee = network['fee']
+    # ...
 
 ### User.get_email()
 
@@ -202,7 +203,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 #### 返回值
 
-返回格式：JSON
+返回格式：字典
 
 | 参数名称 | 类型 | 说明 |
 | ------ | ------ | ------ |
@@ -213,19 +214,34 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
     info = u.email()
     unread = info['unread']
+    # ...
 
-以下待更新
+### User.get_score_yjs()
 
-### User.get_score()
+### 概述
 
 获取研究生成绩的方法。
 
-返回Json格式的成绩信息。
+### 参数
 
-示例：
+无
 
-    scores = u.get_score()
+### 返回值
 
+返回格式：字典数组
+
+| 参数名称 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| c_name | str | 课程名称 |
+| c_value | str | 分数 |
+| c_score | str | 学分 |
+| compulsory | bool | 是否为必修课 |
+
+### 示例
+
+    scores = u.get_score_yjs()
+    for i in scores:
+        print(i['c_name'] + " " + i['c_value'])
 
 ### User.get_library()
 
