@@ -136,7 +136,7 @@ True代表处于SSO系统的登录状态，False代表登录状态失效。
 
 #### 示例
 
-    info = get_all_info()
+    info = u.get_all_info()
     name = info['name']
     # ...
 
